@@ -1,0 +1,65 @@
+name: Build UCAutoFarm dylib
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'UCAutoFarm_v3.m'
+      - '.github/workflows/build_uc.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile dylib for iOS arm64
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          echo "SDK=$SDK"
+          clang -dynamiclib \
+            -target arm64-apple-ios12.0 \
+            -isysroot "$SDK" \
+            -fobjc-arc \
+            -fobjc-runtime=ios-12.0 \
+            -fno-objc-msgsend-selector-stubs \
+            -framework Foundation \
+            -framework UIKit \
+            -framework WebKit \
+            -o UCAutoFarm.dylib \
+            UCAutoFarm_v3.m
+          file UCAutoFarm.dylib
+          ls -lh UCAutoFarm.dylib
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UCAutoFarm-dylib
+          path: UCAutoFarm.dylib
+          retention-days: 30
+# bump 153845
+# nudge 20261226181800
+
+# nudge 20261226182159
+# nudge 20261226182949
+# nudge 20261226184657
+# nudge 20261226184944
+# nudge 20261226185748
+# nudge 20261226191802
+# nudge 20261226191927
+# nudge 20261226193505
+# nudge 20261226194132
+# nudge 20261226195717
+# nudge 20261226200408
+# nudge 20261226202032
+# nudge 20261226203131
+# nudge 20261226204406
+# nudge 20261226205445
+# nudge 20261226214857
+# nudge 20261226221505
+# nudge 20261226222138
+# nudge 20261226223732
+# nudge 20261226225310
+# nudge 20261226230847
